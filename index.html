@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DirectPulse | Decentralized Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-gold: #ffc107;
+            --bg-dark: #050505;
+            --card-glass: rgba(18, 18, 18, 0.95);
+            --card-border: rgba(255, 193, 7, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0 10px 0;
+        }
+
+        .logo-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .card {
+            background: var(--card-glass);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.1);
+        }
+
+        .btn-gold {
+            width: 100%;
+            background: linear-gradient(180deg, #ffe082 0%, #ffc107 100%);
+            border: none;
+            color: #000;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+            margin-top: 10px;
+        }
+
+        /* 1. LANDING PAGE STYLES */
+        #landing-section {
+            display: block;
+        }
+
+        .info-title {
+            font-size: 18px;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .info-desc {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* 2. DASHBOARD STYLES */
+        #dashboard-section {
+            display: none; /* ਆਰੰਭ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ */
+        }
+
+        .dash-card {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid var(--primary-gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dash-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- 1. LANDING PAGE VIEW (ਪਹਿਲਾਂ ਇਹ ਦਿਸੇਗਾ) -->
+        <div id="landing-section">
+            <div class="header">
+                <h1 class="logo-title">DIRECTPULSE</h1>
+                <p style="color: #aaa; font-size: 13px;">Decentralized Smart Contract Platform</p>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="info-title">WHAT IS DIRECTPULSE?</div>
+                <div class="info-desc">
+                    The World’s No. 1 smart contract for launching and growing blockchain-based online business is DirectPulse. A 100% decentralized ecosystem that connects people globally with total transparency.
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div class="info-title">JOIN & REGISTER</div>
+                <p style="font-size: 13px; color: #aaa; margin-bottom: 15px;">Connect your Web3 Wallet to enter the platform</p>
+                <button class="btn-gold" onclick="connectAndRegister()">CONNECT WALLET & REGISTER</button>
+            </div>
+
+            <div class="card">
+                <div class="info-title">EARNING MADE EASY</div>
+                <div class="info-desc">
+                    • 100% Automated Smart Contract Distribution<br>
+                    • Transparent BSC Network Transactions<br>
+                    • Direct Referral and Team Rewards
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. DASHBOARD VIEW (ਵਾਲਿਟ ਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਇਹ ਦਿਸੇਗਾ) -->
+        <div id="dashboard-section">
+            <div class="header">
+                <h1 class="logo-title">DIRECTPULSE</h1>
+                <p style="color: var(--primary-gold); font-size: 13px;" id="user-wallet-address">Wallet: Connected</p>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="font-size: 14px; color: #aaa;">USER ID: <b style="color: #fff;">9026798</b></div>
+                <div style="font-size: 14px; color: #aaa; margin-top: 5px;">BALANCE: <b style="color: var(--primary-gold);">$0.00</b></div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-icon">✓</div>
+                <div>
+                    <div style="font-size: 12px; color: #aaa;">TOTAL INCOME</div>
+                    <div style="font-size: 18px; font-weight: bold;">$0.00</div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-icon">👤</div>
+                <div>
+                    <div style="font-size: 12px; color: #aaa;">LEVEL DIRECT</div>
+                    <div style="font-size: 18px; font-weight: bold;">0</div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-icon">👥</div>
+                <div>
+                    <div style="font-size: 12px; color: #aaa;">LEVEL TEAM</div>
+                    <div style="font-size: 18px; font-weight: bold;">0</div>
+                </div>
+            </div>
+
+            <div class="dash-card">
+                <div class="dash-icon">💎</div>
+                <div>
+                    <div style="font-size: 12px; color: #aaa;">NON WORKING INCOME</div>
+                    <div style="font-size: 18px; font-weight: bold;">$0.00</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        async function connectAndRegister() {
+            if (window.ethereum) {
+                try {
+                    const provider = new ethers.providers.Web3Provider(window.ethereum);
+                    await provider.send("eth_requestAccounts", []);
+                    const signer = provider.getSigner();
+                    const address = await signer.getAddress();
+
+                    // Display user's short wallet address
+                    document.getElementById('user-wallet-address').innerText = "Wallet: " + address.substring(0,6) + "..." + address.substring(38);
+
+                    // Switch view: Hide landing, Show dashboard
+                    document.getElementById('landing-section').style.display = 'none';
+                    document.getElementById('dashboard-section').style.display = 'block';
+
+                } catch (error) {
+                    alert("Wallet Connection Failed!");
+                }
+            } else {
+                // Testing simulation for browser without wallet
+                alert("Simulating Wallet Connection...");
+                document.getElementById('landing-section').style.display = 'none';
+                document.getElementById('dashboard-section').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
